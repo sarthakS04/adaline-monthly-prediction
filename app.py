@@ -4,14 +4,14 @@ import scipy.io as sio
 
 # Load MATLAB model (supports v7 and v7.3). If v7.3, fallback to hdf5storage.
 try:
-    mat = sio.loadmat("adaline_monthly_model.mat")
+    mat = sio.loadmat("adaline_monthly_model.m")
 except ValueError:
     try:
         import hdf5storage
-        mat = hdf5storage.loadmat("adaline_monthly_model.mat")
+        mat = hdf5storage.loadmat("adaline_monthly_model.m")
     except Exception as e:
         # If loading fails, continue with a safe default model so the app can run.
-        st.warning(f"Failed to load adaline_monthly_model.mat: {e}. Using fallback model.")
+        st.warning(f"Failed to load adaline_monthly_model.m: {e}. Using fallback model.")
         mat = {}
 
 model = mat.get("adaline_model") if mat else None
@@ -68,3 +68,4 @@ if st.button("Predict"):
     y_pred = y_norm * y_sd + y_mu
 
     st.success(f"Predicted Consumption: {y_pred[0]:.2f} MWh")
+
